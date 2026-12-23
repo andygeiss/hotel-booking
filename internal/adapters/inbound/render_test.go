@@ -320,3 +320,47 @@ func Test_Invalid_Plain_Form_Should_Not_Send_The_Push_Header(t *testing.T) {
 	assert.That(t, "status code must be 422", rec.Code, http.StatusUnprocessableEntity)
 	assert.That(t, "no push header", rec.Header().Get("HX-Push-Url"), "")
 }
+
+func TestReservationsShowLatestCheckInFirst(t *testing.T) {
+	t.Parallel()
+	v, err := inbound.NewView(os.DirFS("../../../cmd/server"), slog.New(slog.DiscardHandler))
+	if err != nil {
+		t.Fatal(err)
+	}
+	repo := newMockReservationRepository()
+	const guest = "guest@example.com"
+	day := time.Now().UTC().Truncate(24*time.Hour).AddDate(0, 0, 7)
+	for _, item := range []struct {
+		id     string
+		offset int
+	}{
+		{"b", 2}, {"c", 0}, {"a", 2},
+	} {
+		arrival := day.AddDate(0, 0, item.offset)
+		res := createTestReservation(item.id, guest, "room-"+item.id, arrival, arrival.AddDate(0, 0, 1))
+		repo.reservations[res.ID] = *res
+	}
+	handler := inbound.HttpViewReservations(v, testApp(), createReservationsTestService(repo))
+	for _, partial := range []bool{false, true} {
+		req := httptest.NewRequest(http.MethodGet, "/ui/reservations", nil)
+		if partial {
+			req.Header.Set("HX-Request", "true")
+			req.Header.Set("HX-Request-Type", "partial")
+		}
+		rec := httptest.NewRecorder()
+		handler(rec, addAuthContext(req, "session", guest))
+		body := rec.Body.String()
+		if rec.Code != http.StatusOK || !strings.Contains(body, `aria-sort="descending">Check-In`) {
+			t.Errorf("partial %t: check-in order missing, status %d", partial, rec.Code)
+		}
+		// Reservations with the same arrival keep their order across list swaps.
+		for _, room := range []string{"room-a", "room-b", "room-c"} {
+			_, rest, ok := strings.Cut(body, "<td>"+room+"</td>")
+			if !ok {
+				t.Errorf("partial %t: missing or out of order: %s", partial, room)
+				break
+			}
+			body = rest
+		}
+	}
+}

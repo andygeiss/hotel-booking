@@ -33,6 +33,9 @@ guardrail; this file does not restate it.
 
 ## Done means
 
+- If payment authorization or capture fails after a room is held,
+  completion returns an error. Reading the reservation back must show
+  it as cancelled.
 - `make ci` is green on the commit being pushed. Nothing else runs the gates.
 - The boxes in the baseline's `checklists/web-application.md` are walked: every one is
   either checked, or waived on the record in the README.

@@ -1,8 +1,10 @@
 package inbound
 
 import (
+	"cmp"
 	"context"
 	"net/http"
+	"slices"
 
 	"github.com/andygeiss/cloud-native-utils/web"
 	"github.com/andygeiss/hotel-booking/internal/domain/reservation"
@@ -75,6 +77,11 @@ func reservationsResponse(ctx context.Context, reservationService *reservation.S
 			CanCancel:   res.CanBeCancelled(),
 		})
 	}
+
+	// ISO dates sort chronologically. Break ties by ID so partial updates keep the same order.
+	slices.SortFunc(items, func(a, b ReservationListItem) int {
+		return cmp.Or(cmp.Compare(b.CheckIn, a.CheckIn), cmp.Compare(a.ID, b.ID))
+	})
 
 	return HttpViewReservationsResponse{
 		AppName:      appName,

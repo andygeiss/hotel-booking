@@ -23,10 +23,11 @@
 <div id="reservation-list">
     {{ if .Reservations }}
     <table class="table">
+        <caption>Latest check-in first</caption>
         <thead>
             <tr>
                 <th>Room</th>
-                <th>Check-In</th>
+                <th aria-sort="descending">Check-In</th>
                 <th>Check-Out</th>
                 <th>Status</th>
                 <th>Amount</th>
