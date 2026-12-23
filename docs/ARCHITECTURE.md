@@ -64,7 +64,7 @@ This system manages hotel room reservations and associated payments. It demonstr
 
 ```go
 require (
-    github.com/andygeiss/cloud-native-utils v0.5.6  // Logging, messaging, web, MCP
+    github.com/andygeiss/cloud-native-utils v0.6.2  // Logging, messaging, web, MCP
     github.com/jackc/pgx/v5 v5.8.0                  // PostgreSQL driver
 )
 ```

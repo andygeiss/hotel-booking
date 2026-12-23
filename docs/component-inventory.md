@@ -215,7 +215,7 @@ Types: `EventCreated`, `EventConfirmed`, `EventActivated`, `EventCompleted`, `Ev
 
 ---
 
-## Third-Party Building Blocks (`github.com/andygeiss/cloud-native-utils v0.5.6`)
+## Third-Party Building Blocks (`github.com/andygeiss/cloud-native-utils v0.6.2`)
 
 Used throughout the codebase:
 

@@ -17,7 +17,7 @@
 - **UI:** Go `html/template` SSR + htmx 4.0.2 + PWA manifest (no service worker at all; `/sw.js` 404s)
 - **Auth:** Keycloak OIDC (dual client: session for UI, client-credentials for `/mcp`)
 - **Persistence:** Two isolated PostgreSQL databases, key/value schema
-- **External library:** `github.com/andygeiss/cloud-native-utils v0.5.6`
+- **External library:** `github.com/andygeiss/cloud-native-utils v0.6.2`
 
 ## Quick Reference
 

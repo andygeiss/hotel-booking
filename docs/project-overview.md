@@ -37,7 +37,7 @@ The codebase is designed to be forked as a template — the directory layout, de
 | Payment DB | PostgreSQL on port `5433` (KV schema) |
 | Auth provider | Keycloak on port `8180` (realm `local`) |
 | Event broker | Kafka on port `9092` |
-| Infrastructure library | `github.com/andygeiss/cloud-native-utils v0.5.6` |
+| Infrastructure library | `github.com/andygeiss/cloud-native-utils v0.6.2` |
 | DB driver | `github.com/jackc/pgx/v5` |
 | OIDC client | `github.com/coreos/go-oidc/v3` |
 | Kafka client | `github.com/segmentio/kafka-go` (indirect via cloud-native-utils) |

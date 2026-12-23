@@ -3,7 +3,7 @@ module github.com/andygeiss/hotel-booking
 go 1.27
 
 require (
-	github.com/andygeiss/cloud-native-utils v0.5.6
+	github.com/andygeiss/cloud-native-utils v0.6.2
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/jackc/pgx/v5 v5.13.0
 )

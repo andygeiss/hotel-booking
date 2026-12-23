@@ -31,7 +31,9 @@ type RouterConfig struct {
 func Route(config RouterConfig) *http.ServeMux {
 	// Create a new mux with liveness and readyness endpoint.
 	// Embed the assets into the mux.
-	mux, serverSessions := web.NewServeMux(config.Ctx, config.EFS)
+	// The identity provider it returns serves only its own /auth routes; the
+	// MCP endpoint verifies bearer tokens through config.NewVerifier instead.
+	mux, serverSessions, _ := web.NewServeMux(config.Ctx, config.EFS)
 
 	// Parse every page at boot: the layout shell plus one file per page, one
 	// template set each. A template that does not parse is a programming error,
