@@ -20,7 +20,7 @@ repository that builds, tests, and deploys.
 
 ## Guardrails
 
-The [engineering baseline](https://github.com/andygeiss/baseline) is the standing
+The [engineering baseline](https://github.com/engineering-baseline/dev) is the standing
 guardrail; this file does not restate it.
 
 - What this project waives, and what it meets by a different route, is in

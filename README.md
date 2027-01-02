@@ -294,7 +294,7 @@ hotel-booking/
 
 ### Prerequisites
 
-- **Go 1.27.3** — the version pinned by the [engineering baseline](https://github.com/andygeiss/baseline/blob/main/VERSIONS.md)
+- **Go 1.27.3** — the version pinned by the [engineering baseline](https://github.com/engineering-baseline/dev/blob/main/VERSIONS.md)
 - **Make** — the only command surface; already on every machine
 - **Docker** and **Docker Compose** (or Podman) — for the local stack only
 
@@ -563,7 +563,7 @@ See `.env.example` for the complete list with documentation, and
 
 ## Baseline deviations
 
-This project follows the [engineering baseline](https://github.com/andygeiss/baseline).
+This project follows the [engineering baseline](https://github.com/engineering-baseline/dev).
 Where it does not, the reason is here. A reader hunting for gaps can count every bullet
 in this section as one.
 
@@ -573,14 +573,14 @@ Each entry states the rule, the document, the date, who decided, why, and what c
 the damage.
 
 - **Persistence: SQLite first**
-  ([project-types/web-application.md](https://github.com/andygeiss/baseline/blob/main/project-types/web-application.md))
+  ([project-types/web-application.md](https://github.com/engineering-baseline/dev/blob/main/project-types/web-application.md))
   — waived 2026-09-07 by Andy. One database per bounded context is the thing this
   repository demonstrates, and a single SQLite file cannot show that isolation.
   Contained: `pgx/v5` is the only driver, both schemas are the same key/value shape in
   `migrations/`, and no query ever crosses a context.
 
 - **Sessions via `alexedwards/scs/v2`**
-  ([project-types/web-application.md](https://github.com/andygeiss/baseline/blob/main/project-types/web-application.md))
+  ([project-types/web-application.md](https://github.com/engineering-baseline/dev/blob/main/project-types/web-application.md))
   — waived 2026-09-07 by Andy. The project exists partly to show OAuth 2.1 against a
   real identity provider, including two clients: a browser session for the web UI and a
   Bearer token for MCP. Contained: sessions stay server-side in
@@ -588,7 +588,7 @@ the damage.
   reached only from `cmd/server/main.go` and the OIDC middleware.
 
 - **Project layout**
-  ([patterns/go-project-layout.md](https://github.com/andygeiss/baseline/blob/main/patterns/go-project-layout.md))
+  ([patterns/go-project-layout.md](https://github.com/engineering-baseline/dev/blob/main/patterns/go-project-layout.md))
   — waived 2026-09-07 by Andy. The baseline's `internal/{app,domain,store}` has one
   slot for one context; this repository teaches several bounded contexts, so it uses
   `internal/domain/<context>` with `internal/adapters/{inbound,outbound}`. Contained:
@@ -596,7 +596,7 @@ the damage.
   adapter — and routes still live in one file.
 
 - **Approved dependency list**
-  ([stack/go.md](https://github.com/andygeiss/baseline/blob/main/stack/go.md))
+  ([stack/go.md](https://github.com/engineering-baseline/dev/blob/main/stack/go.md))
   — waived 2026-09-07 by Andy. Three dependencies sit outside the list, each because it
   *is* the mechanism a chapter of this reference implementation demonstrates:
   `cloud-native-utils` (server, sessions, MCP, Kafka dispatcher), `go-oidc/v3` (token
@@ -610,7 +610,7 @@ the damage.
   `html/template` instead, and a test pins that guest data comes back escaped.
 
 - **Secrets arrive as files, never as environment variables**
-  ([patterns/go-config.md](https://github.com/andygeiss/baseline/blob/main/patterns/go-config.md)
+  ([patterns/go-config.md](https://github.com/engineering-baseline/dev/blob/main/patterns/go-config.md)
   *Secrets* — **tier 1, so this is an open task and not a real waiver**) — recorded
   2026-09-07 by Andy. Both database passwords are files now: compose mounts them and
   `make run` reads them. `OIDC_CLIENT_SECRET` is not. `web.NewServeMux` builds
@@ -661,4 +661,4 @@ Both keep the race detector, shuffling and the other build checks.
 Use `make ci-full` for production. A new checkout, changed build settings,
 sensitive paths and unmapped changes also run the full suite. Keep
 [the selector](scripts/testscope.go) in sync with the
-[engineering baseline](https://github.com/andygeiss/baseline/blob/v6.3.0/operations/ci.md#selecting-tests).
+[engineering baseline](https://github.com/engineering-baseline/dev/blob/v6.3.0/operations/ci.md#selecting-tests).
